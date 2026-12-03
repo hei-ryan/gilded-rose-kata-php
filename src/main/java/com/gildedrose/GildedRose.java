@@ -1,12 +1,14 @@
 package com.gildedrose;
 
+import java.util.Objects;
+
 class GildedRose {
     private final ItemUpdaterFactory updaterFactory = new ItemUpdaterFactory();
 
-    Item[] items;
+    final Item[] items;
 
     public GildedRose(Item[] items) {
-        this.items = items;
+        this.items = Objects.requireNonNull(items, "items");
     }
 
     public void updateQuality() {

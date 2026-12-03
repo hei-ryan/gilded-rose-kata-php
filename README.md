@@ -28,3 +28,21 @@ The other relies on your CLASSPATH being set correctly in [environment.gr](../te
 
     executable:com.gildedrose.TexttestFixture
     interpreter:java
+
+
+## Refactoring notes
+
+`GildedRose.updateQuality()` was refactored step by step, protected by characterization tests and a golden master
+(`GoldenMasterTest`), and the "Conjured" feature was added. `Item` is left untouched, as the kata requires.
+
+- `GildedRose` only delegates: for each item, `ItemUpdaterFactory` picks an `ItemUpdater` and applies it.
+- `BaseItemUpdater` holds the shared daily template (update quality, decrease `sellIn`, adjust once expired) and the
+  quality bounds (0 to 50). Subclasses only define how quality evolves.
+- One updater per behavior: `DegradingItemUpdater` (normal and conjured items, with a rate of 1 or 2),
+  `AgedBrieUpdater`, `BackstagePassUpdater` and `SulfurasUpdater`.
+- Items whose name starts with `Conjured` degrade twice as fast.
+- A new item type is added by writing an updater and registering it in `ItemUpdaterFactory`.
+- A `null` inventory, a `null` item or an item without a name is rejected with a `NullPointerException`.
+
+Run the tests with `./mvnw test`. To regenerate the golden master after an intended behavior change:
+`./mvnw test -Dgolden.update=true -Dtest=GoldenMasterTest`.

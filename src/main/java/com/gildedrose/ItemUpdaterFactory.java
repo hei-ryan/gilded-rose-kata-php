@@ -13,8 +13,8 @@ class ItemUpdaterFactory {
     private static final String BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert";
     private static final String CONJURED_PREFIX = "Conjured";
 
-    private static final ItemUpdater DEFAULT_UPDATER = new NormalItemUpdater();
-    private static final ItemUpdater CONJURED_UPDATER = new ConjuredItemUpdater();
+    private static final ItemUpdater DEFAULT_UPDATER = new DegradingItemUpdater(1);
+    private static final ItemUpdater CONJURED_UPDATER = new DegradingItemUpdater(2);
     private static final Map<String, ItemUpdater> UPDATERS_BY_NAME = new HashMap<>();
 
     static {
@@ -24,6 +24,7 @@ class ItemUpdaterFactory {
     }
 
     ItemUpdater updaterFor(Item item) {
+        Objects.requireNonNull(item, "item");
         Objects.requireNonNull(item.name, "item name");
 
         ItemUpdater updater = UPDATERS_BY_NAME.get(item.name);

@@ -29,9 +29,9 @@ abstract class BaseItemUpdater implements ItemUpdater {
         }
     }
 
-    protected static void decreaseQuality(Item item) {
+    protected static void decreaseQuality(Item item, int amount) {
         if (item.quality > MIN_QUALITY) {
-            item.quality = item.quality - 1;
+            item.quality = Math.max(MIN_QUALITY, item.quality - amount);
         }
     }
 

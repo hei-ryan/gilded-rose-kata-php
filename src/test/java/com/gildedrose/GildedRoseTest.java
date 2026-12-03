@@ -3,6 +3,7 @@ package com.gildedrose;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Characterization tests: they freeze the current behavior of {@link GildedRose#updateQuality()}
@@ -179,5 +180,24 @@ class GildedRoseTest {
     @Test
     void emptyInventoryIsSupported() {
         new GildedRose(new Item[0]).updateQuality();
+    }
+
+    // --- Invalid input is reported, not hidden ---
+
+    @Test
+    void nullInventoryIsRejectedAtConstruction() {
+        assertThrows(NullPointerException.class, () -> new GildedRose(null));
+    }
+
+    @Test
+    void nullItemIsRejected() {
+        GildedRose app = new GildedRose(new Item[] { null });
+        assertThrows(NullPointerException.class, app::updateQuality);
+    }
+
+    @Test
+    void itemWithoutNameIsRejected() {
+        GildedRose app = new GildedRose(new Item[] { new Item(null, 5, 10) });
+        assertThrows(NullPointerException.class, app::updateQuality);
     }
 }
