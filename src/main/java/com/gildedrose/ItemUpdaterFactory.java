@@ -1,0 +1,28 @@
+package com.gildedrose;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
+/**
+ * Chooses the {@link ItemUpdater} matching an item.
+ */
+class ItemUpdaterFactory {
+    private static final String AGED_BRIE = "Aged Brie";
+    private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
+    private static final String BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert";
+
+    private static final ItemUpdater DEFAULT_UPDATER = new NormalItemUpdater();
+    private static final Map<String, ItemUpdater> UPDATERS_BY_NAME = new HashMap<>();
+
+    static {
+        UPDATERS_BY_NAME.put(AGED_BRIE, new AgedBrieUpdater());
+        UPDATERS_BY_NAME.put(SULFURAS, new SulfurasUpdater());
+        UPDATERS_BY_NAME.put(BACKSTAGE_PASSES, new BackstagePassUpdater());
+    }
+
+    ItemUpdater updaterFor(Item item) {
+        Objects.requireNonNull(item.name, "item name");
+        return UPDATERS_BY_NAME.getOrDefault(item.name, DEFAULT_UPDATER);
+    }
+}
